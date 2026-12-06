@@ -30,8 +30,13 @@
   max-width: 230px;
 }
 
+.lg-img-tall {
+  height: 60px;
+}
+
 @media (max-width: 768px) {
   .logo-wall-wrap { padding: 0 24px; }
   .lg-img { height: 28px; }
+  .lg-img-tall { height: 40px; }
   .logos { gap: 20px; }
 }
