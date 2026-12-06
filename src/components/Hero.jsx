@@ -22,11 +22,6 @@ export default function Hero() {
 
       {/* Content */}
       <div className="hero-content">
-        <div className="hero-top">
-          <span className="pill-strap">
-            <span className="eb">Pan Nigeria</span>
-          </span>
-        </div>
         <div className="hero-bottom">
           <div className="hero-left">
             <p className="hero-eyebrow">Driving Performance, Building Sustainable Advantage</p>

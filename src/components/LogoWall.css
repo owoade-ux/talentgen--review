@@ -19,23 +19,15 @@
 }
 
 .lg-img {
-  height: 36px;
+  height: 44px;
   width: auto;
-  max-width: 140px;
+  max-width: 160px;
   object-fit: contain;
-  filter: grayscale(100%);
-  opacity: 0.55;
-  transition: filter 0.3s ease, opacity 0.3s ease;
-}
-
-.lg-img:hover {
-  filter: grayscale(0%);
-  opacity: 1;
 }
 
 .lg-img-lg {
-  height: 56px;
-  max-width: 180px;
+  height: 40px;
+  max-width: 230px;
 }
 
 @media (max-width: 768px) {
