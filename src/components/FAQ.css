@@ -52,13 +52,12 @@
   color: #fff;
 }
 
-.faq-item[open] .faq-toggle::after {
-  content: none;
+.faq-toggle::before {
+  content: "+";
 }
 
-/* Show minus when open */
-.faq-item[open] .faq-toggle {
-  font-size: 24px;
+.faq-item[open] .faq-toggle::before {
+  content: "\2212";
 }
 
 .faq-a {

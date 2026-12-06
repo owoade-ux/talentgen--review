@@ -1,4 +1,4 @@
-import owoadePhoto from '../assets/owoade.jpg';
+import owoadePhoto from '../assets/owoade.webp';
 import './Advisor.css';
 
 export default function Advisor() {

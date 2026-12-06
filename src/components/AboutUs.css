@@ -208,7 +208,7 @@
   letter-spacing: 0.04em;
 }
 
-.value-card h4 {
+.value-card h3 {
   margin: 0;
   font-family: var(--font-display);
   font-weight: 700;

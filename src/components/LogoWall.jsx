@@ -1,7 +1,7 @@
 import britishCouncil from '../assets/logo-british-council.png';
 import lush from '../assets/logo-lush.jpg';
 import medlog from '../assets/logo-medlog.png';
-import friesland from '../assets/logo-friesland.jpg';
+import friesland from '../assets/logo-friesland.webp';
 import schlumberger from '../assets/logo-schlumberger.png';
 import './LogoWall.css';
 
@@ -19,7 +19,7 @@ export default function LogoWall() {
       <div className="logos">
         <span className="eb logos-label">Leadership Experience From</span>
         {LOGOS.map((l) => (
-          <img key={l.alt} src={l.src} alt={l.alt} className={`lg-img${l.alt === 'FrieslandCampina logo' ? ' lg-img-lg' : ''}`} />
+          <img key={l.alt} src={l.src} alt={l.alt} width={140} height={36} loading="lazy" decoding="async" className={`lg-img${l.alt === 'FrieslandCampina logo' ? ' lg-img-lg' : ''}`} />
         ))}
       </div>
     </div>

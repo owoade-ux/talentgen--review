@@ -264,3 +264,7 @@
   color: rgba(255,255,255,0.55);
   margin: 0 0 14px;
 }
+
+@media (max-width: 768px) {
+  .hero-eyebrow { margin-top: 28px; }
+}

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import owoadePhoto from '../assets/owoade.jpg';
+import owoadePhoto from '../assets/owoade.webp';
 import './AboutUs.css';
 
 function ContactForm() {
@@ -68,7 +68,7 @@ export default function AboutUs() {
           </div>
           <div className="about-grid">
             <div className="about-portrait reveal-left">
-              <img src={owoadePhoto} alt="Owoade Yussuff, Managing Partner at TalentGen" />
+              <img src={owoadePhoto} alt="Owoade Yussuff, Managing Partner at TalentGen" width={800} height={1200} loading="lazy" decoding="async" />
             </div>
             <div className="about-body reveal-right">
               <div className="about-advisor">
@@ -121,7 +121,7 @@ export default function AboutUs() {
             {VALUES.map((v, i) => (
               <div key={i} className={`value-card reveal d${i + 1}`}>
                 <span className="value-num">0{i + 1}</span>
-                <h4>{v.title}</h4>
+                <h3>{v.title}</h3>
                 <p>{v.desc}</p>
               </div>
             ))}

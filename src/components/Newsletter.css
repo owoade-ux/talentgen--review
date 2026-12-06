@@ -33,6 +33,7 @@
 
 .newsletter-form input {
   flex: 1;
+  min-width: 0;
   padding: 12px 16px;
   border: 1px solid var(--border-2);
   border-radius: 9999px;
@@ -55,5 +56,5 @@
 
 @media (max-width: 768px) {
   .newsletter-section { padding: 0 24px 56px; }
-  .newsletter-form { min-width: 100%; }
+  .newsletter-form { min-width: 0; width: 100%; }
 }

@@ -19,7 +19,7 @@ export default function Approach() {
           {STEPS.map((s, i) => (
             <li key={s.n} className={`reveal d${i + 1}`}>
               <span className="appr-num">{s.n}</span>
-              <h4>{s.k}</h4>
+              <h3>{s.k}</h3>
               <p>{s.d}</p>
             </li>
           ))}

@@ -36,7 +36,7 @@ export default function FAQ() {
             <details key={f.q} className="faq-item">
               <summary className="faq-q">
                 <span>{f.q}</span>
-                <span className="faq-toggle" aria-hidden="true">+</span>
+                <span className="faq-toggle" aria-hidden="true" />
               </summary>
               <p className="faq-a">{f.a}</p>
             </details>
