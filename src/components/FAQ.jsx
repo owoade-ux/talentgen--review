@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import './FAQ.css';
 
 const FAQS = [
@@ -25,28 +24,22 @@ const FAQS = [
 ];
 
 export default function FAQ() {
-  const [open, setOpen] = useState(0);
-
   return (
-    <section className="sec faq-section">
+    <section className="sec faq-section" id="faq">
       <div className="faq-inner">
         <div className="sec-head reveal">
           <span className="eb">FAQ</span>
           <h2>Questions founders <em>actually ask.</em></h2>
         </div>
         <div className="faq reveal d1">
-          {FAQS.map((f, i) => (
-            <div
-              key={f.q}
-              className={`faq-item${open === i ? ' open' : ''}`}
-              onClick={() => setOpen(open === i ? -1 : i)}
-            >
-              <div className="faq-q">
+          {FAQS.map((f) => (
+            <details key={f.q} className="faq-item">
+              <summary className="faq-q">
                 <span>{f.q}</span>
-                <span className="faq-toggle">{open === i ? '-' : '+'}</span>
-              </div>
+                <span className="faq-toggle" aria-hidden="true">+</span>
+              </summary>
               <p className="faq-a">{f.a}</p>
-            </div>
+            </details>
           ))}
         </div>
       </div>

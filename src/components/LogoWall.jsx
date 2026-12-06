@@ -6,20 +6,20 @@ import schlumberger from '../assets/logo-schlumberger.png';
 import './LogoWall.css';
 
 const LOGOS = [
-  { src: schlumberger, alt: 'Schlumberger' },
-  { src: friesland, alt: 'FrieslandCampina' },
-  { src: medlog, alt: 'Medlog' },
-  { src: britishCouncil, alt: 'British Council' },
-  { src: lush, alt: 'Lush' },
+  { src: schlumberger, alt: 'Schlumberger logo' },
+  { src: friesland, alt: 'FrieslandCampina logo' },
+  { src: medlog, alt: 'Medlog logo' },
+  { src: britishCouncil, alt: 'British Council logo' },
+  { src: lush, alt: 'Lush Cosmetics logo' },
 ];
 
 export default function LogoWall() {
   return (
     <div className="logo-wall-wrap">
       <div className="logos">
-        <span className="eb logos-label">Trusted across</span>
+        <span className="eb logos-label">Leadership Experience From</span>
         {LOGOS.map((l) => (
-          <img key={l.alt} src={l.src} alt={l.alt} className={`lg-img${l.alt === 'FrieslandCampina' ? ' lg-img-lg' : ''}`} />
+          <img key={l.alt} src={l.src} alt={l.alt} className={`lg-img${l.alt === 'FrieslandCampina logo' ? ' lg-img-lg' : ''}`} />
         ))}
       </div>
     </div>

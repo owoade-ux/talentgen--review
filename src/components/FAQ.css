@@ -12,6 +12,14 @@
   user-select: none;
 }
 
+/* Remove default details marker */
+.faq-item summary {
+  list-style: none;
+}
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
 .faq-q {
   display: flex;
   justify-content: space-between;
@@ -21,6 +29,7 @@
   font-weight: 600;
   font-size: 18px;
   color: var(--fg-1);
+  cursor: pointer;
 }
 
 .faq-toggle {
@@ -37,10 +46,19 @@
   transition: border-color var(--dur-fast), background var(--dur-fast);
 }
 
-.faq-item.open .faq-toggle {
+.faq-item[open] .faq-toggle {
   background: var(--tg-blue);
   border-color: var(--tg-blue);
   color: #fff;
+}
+
+.faq-item[open] .faq-toggle::after {
+  content: none;
+}
+
+/* Show minus when open */
+.faq-item[open] .faq-toggle {
+  font-size: 24px;
 }
 
 .faq-a {
@@ -49,10 +67,7 @@
   line-height: 1.55;
   color: var(--fg-2);
   max-width: 760px;
-  display: none;
 }
-
-.faq-item.open .faq-a { display: block; }
 
 @media (max-width: 768px) {
   .faq-q { font-size: 16px; }

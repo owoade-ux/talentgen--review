@@ -9,6 +9,7 @@ import AboutUs from './components/AboutUs';
 import CTABlock from './components/CTABlock';
 import Newsletter from './components/Newsletter';
 import Footer from './components/Footer';
+import WhatsAppButton from './components/WhatsAppButton';
 import './animations.css';
 
 export default function App() {
@@ -43,6 +44,7 @@ export default function App() {
         <Newsletter />
       </main>
       <Footer />
+      <WhatsAppButton />
     </>
   );
 }

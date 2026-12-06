@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0a0f1e;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#0d1a3a;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#2563eb;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#3b82f6;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <!-- Background -->
+  <rect width="1200" height="630" fill="url(#bg)" />
+  <!-- Accent bar top -->
+  <rect x="80" y="80" width="80" height="4" fill="url(#accent)" />
+  <!-- Brand name -->
+  <text x="80" y="140" font-family="Georgia, serif" font-size="28" font-weight="700" fill="#2563eb" letter-spacing="4">TALENTGEN</text>
+  <!-- Main headline -->
+  <text x="80" y="260" font-family="Georgia, serif" font-size="68" font-weight="700" fill="#ffffff">Where is growth</text>
+  <text x="80" y="345" font-family="Georgia, serif" font-size="68" font-weight="700" fill="#2563eb">costing you the most?</text>
+  <!-- Sub line -->
+  <text x="80" y="430" font-family="Arial, sans-serif" font-size="26" fill="rgba(255,255,255,0.65)">Strategy · Operations · Human Capital</text>
+  <!-- CTA line -->
+  <text x="80" y="510" font-family="Arial, sans-serif" font-size="22" fill="rgba(255,255,255,0.45)">talentgen.co · Lagos, Nigeria</text>
+  <!-- Geometric accent -->
+  <circle cx="1100" cy="315" r="180" fill="#2563eb" opacity="0.08" />
+  <circle cx="1050" cy="420" r="80" fill="#2563eb" opacity="0.12" />
+</svg>

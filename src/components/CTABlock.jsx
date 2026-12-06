@@ -3,7 +3,7 @@ import './CTABlock.css';
 
 function LeadForm() {
   const [submitted, setSubmitted] = useState(false);
-  const [f, setF] = useState({ name: '', company: '', email: '', stage: 'Pre-launch / 0–10 people', note: '' });
+  const [f, setF] = useState({ name: '', company: '', email: '', stage: 'Pre-launch / 0–10 people', source: '' });
   const set = (k) => (e) => setF({ ...f, [k]: e.target.value });
 
   return (
@@ -18,7 +18,7 @@ function LeadForm() {
         </>
       ) : (
         <>
-          <h3>Schedule An Exploratory Call</h3>
+          <h3>Book a 30-minute diagnostic call</h3>
           <label>
             Full name
             <input value={f.name} onChange={set('name')} placeholder="Your name" required />
@@ -40,10 +40,21 @@ function LeadForm() {
               <option>250+</option>
             </select>
           </label>
+          <label>
+            How did you hear about us?
+            <select value={f.source} onChange={set('source')}>
+              <option value="">Select…</option>
+              <option>LinkedIn</option>
+              <option>Referral</option>
+              <option>Google search</option>
+              <option>Event</option>
+              <option>Other</option>
+            </select>
+          </label>
           <button type="submit" className="btn btn-primary" style={{ width: '100%', justifyContent: 'center' }}>
-            Schedule Your Exploratory Call →
+            Book your diagnostic call →
           </button>
-          <small>We respond within one business day.</small>
+          <small>We respond within 5 business hours on working days.</small>
         </>
       )}
     </form>
@@ -55,7 +66,7 @@ export default function CTABlock() {
     <section className="sec cta-section" id="cta">
       <div className="cta-block">
         <div className="cta-copy">
-          <span className="eb" style={{ color: 'rgba(255,255,255,0.6)' }}>Schedule An Exploratory Call</span>
+          <span className="eb" style={{ color: 'rgba(255,255,255,0.6)' }}>Book a 30-minute diagnostic call</span>
           <h2>
             Let&rsquo;s map your <em>next 12 months.</em>
           </h2>

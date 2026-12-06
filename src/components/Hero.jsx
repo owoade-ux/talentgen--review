@@ -1,6 +1,6 @@
 import './Hero.css';
 
-const HEADLINE = 'Driving Performance, <em>Building Sustainable Advantage.</em>';
+const HEADLINE = 'Where is growth <em>costing you the most?</em>';
 
 export default function Hero() {
   return (
@@ -29,6 +29,7 @@ export default function Hero() {
         </div>
         <div className="hero-bottom">
           <div className="hero-left">
+            <p className="hero-eyebrow">Driving Performance, Building Sustainable Advantage</p>
             <h1 className="hero-head" dangerouslySetInnerHTML={{ __html: HEADLINE }} />
           </div>
           <div className="hero-side">
@@ -38,7 +39,7 @@ export default function Hero() {
               the plan is moving.
             </p>
             <div className="hero-actions">
-              <a href="/" onClick={(e) => { e.preventDefault(); document.getElementById('cta')?.scrollIntoView({ behavior: 'smooth' }); }} className="btn btn-primary">Schedule a Diagnostic →</a>
+              <a href="/" onClick={(e) => { e.preventDefault(); document.getElementById('cta')?.scrollIntoView({ behavior: 'smooth' }); }} className="btn btn-primary">Book a 30-minute diagnostic call →</a>
               <a href="/" onClick={(e) => { e.preventDefault(); document.getElementById('approach')?.scrollIntoView({ behavior: 'smooth' }); }} className="btn btn-ghost-light">See how we work</a>
             </div>
           </div>
