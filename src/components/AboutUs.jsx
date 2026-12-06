@@ -154,13 +154,13 @@ export default function AboutUs() {
                   <span className="contact-option-val">info@talentgen.co</span>
                 </div>
               </a>
-              <div className="contact-option">
+              <a href="tel:+2349039316756" className="contact-option">
                 <div className="contact-option-icon">✆</div>
                 <div>
                   <span className="eb">Call us</span>
-                  <span className="contact-option-val">+2349032045191</span>
+                  <span className="contact-option-val">+2349039316756</span>
                 </div>
-              </div>
+              </a>
               <div className="contact-option">
                 <div className="contact-option-icon">⊙</div>
                 <div>

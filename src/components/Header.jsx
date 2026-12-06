@@ -1,13 +1,19 @@
 import { useState, useEffect } from 'react';
+import { Link, useLocation } from 'react-router';
 import yMark from '../assets/y-mark.svg';
 import './Header.css';
 
-function scrollTo(id, closeFn) {
-  return (e) => {
-    e.preventDefault();
-    closeFn?.();
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
-  };
+function useSectionLink(close) {
+  const { pathname } = useLocation();
+  return (id) => ({
+    href: id === 'top' ? '/' : `/#${id}`,
+    onClick: (e) => {
+      close();
+      if (pathname !== '/') return;
+      e.preventDefault();
+      document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+    },
+  });
 }
 
 export default function Header() {
@@ -21,20 +27,22 @@ export default function Header() {
   }, []);
 
   const close = () => setMenuOpen(false);
+  const section = useSectionLink(close);
 
   return (
     <>
       <header className={`tg-header${scrolled ? ' scrolled' : ''}`}>
-        <a className="tg-brand" href="/" onClick={scrollTo('top', close)}>
+        <a className="tg-brand" {...section('top')}>
           <img src={yMark} alt="" width={22} height={26} />
           <span>TalentGen</span>
         </a>
         <nav className="tg-nav">
-          <a href="/" onClick={scrollTo('about', close)}>About Us</a>
-          <a href="/" onClick={scrollTo('services', close)}>Services</a>
-          <a href="/" onClick={scrollTo('approach', close)}>Approach</a>
+          <a {...section('about')}>About Us</a>
+          <a {...section('services')}>Services</a>
+          <a {...section('approach')}>Approach</a>
+          <Link to="/blog" onClick={close}>Blog</Link>
         </nav>
-        <a href="/" onClick={scrollTo('cta', close)} className="btn btn-primary tg-cta-btn">
+        <a {...section('cta')} className="btn btn-primary tg-cta-btn">
           Contact Us →
         </a>
         <button className="tg-burger" onClick={() => setMenuOpen(!menuOpen)} aria-label="Menu">
@@ -44,10 +52,11 @@ export default function Header() {
 
       {menuOpen && (
         <div className="tg-mobile-menu">
-          <a href="/" onClick={scrollTo('about', close)}>About Us</a>
-          <a href="/" onClick={scrollTo('services', close)}>Services</a>
-          <a href="/" onClick={scrollTo('approach', close)}>Approach</a>
-          <a href="/" onClick={scrollTo('cta', close)} className="btn btn-primary" style={{ textAlign: 'center' }}>
+          <a {...section('about')}>About Us</a>
+          <a {...section('services')}>Services</a>
+          <a {...section('approach')}>Approach</a>
+          <Link to="/blog" onClick={close}>Blog</Link>
+          <a {...section('cta')} className="btn btn-primary" style={{ textAlign: 'center' }}>
             Contact Us →
           </a>
         </div>

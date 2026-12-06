@@ -4,16 +4,45 @@ import './CTABlock.css';
 function LeadForm() {
   const [submitted, setSubmitted] = useState(false);
   const [f, setF] = useState({ name: '', company: '', email: '', stage: 'Pre-launch / 0–10 people', source: '' });
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState(false);
   const set = (k) => (e) => setF({ ...f, [k]: e.target.value });
 
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setSending(true);
+    setError(false);
+    try {
+      const res = await fetch('https://formspree.io/f/xrejrvoq', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          _subject: `Diagnostic call request from ${f.name}`,
+          form: 'Book a 30-minute diagnostic call',
+          name: f.name,
+          company: f.company,
+          email: f.email,
+          team_stage: f.stage,
+          heard_about_us: f.source || 'Not specified',
+        }),
+      });
+      if (!res.ok) throw new Error(`Formspree ${res.status}`);
+      setSubmitted(true);
+    } catch {
+      setError(true);
+    } finally {
+      setSending(false);
+    }
+  };
+
   return (
-    <form className="cta-form" onSubmit={(e) => { e.preventDefault(); setSubmitted(true); }}>
+    <form className="cta-form" onSubmit={handleSubmit}>
       {submitted ? (
         <>
           <span className="eb">Received</span>
           <h3>Thank you, {f.name || 'there'}.</h3>
           <p style={{ margin: 0, fontSize: 14, color: 'var(--fg-2)' }}>
-            We'll reach out within one business day to lock the diagnostic.
+            We'll reach out within 5 business hours on working days to lock in your diagnostic.
           </p>
         </>
       ) : (
@@ -51,9 +80,14 @@ function LeadForm() {
               <option>Other</option>
             </select>
           </label>
-          <button type="submit" className="btn btn-primary" style={{ width: '100%', justifyContent: 'center' }}>
-            Book your diagnostic call →
+          <button type="submit" className="btn btn-primary" disabled={sending} style={{ width: '100%', justifyContent: 'center' }}>
+            {sending ? 'Sending…' : 'Book your diagnostic call →'}
           </button>
+          {error && (
+            <p role="alert" style={{ margin: 0, fontSize: 14, color: '#B42318' }}>
+              Something went wrong. Please try again or email info@talentgen.co.
+            </p>
+          )}
           <small>We respond within 5 business hours on working days.</small>
         </>
       )}

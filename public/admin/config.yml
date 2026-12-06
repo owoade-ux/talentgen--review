@@ -1,0 +1,44 @@
+backend:
+  name: github
+  repo: owoade-ux/talentgen--review
+  branch: main
+  commit_messages:
+    create: 'Blog: publish "{{slug}}"'
+    update: 'Blog: update "{{slug}}"'
+    delete: 'Blog: delete "{{slug}}"'
+    uploadMedia: 'Blog: upload "{{path}}"'
+    deleteMedia: 'Blog: delete "{{path}}"'
+
+site_url: https://talentgen.co
+display_url: https://talentgen.co
+logo_url: https://talentgen.co/y-mark.svg
+
+media_folder: public/images/blog
+public_folder: /images/blog
+
+collections:
+  - name: blog
+    label: Blog posts
+    label_singular: Blog post
+    description: Posts appear on talentgen.co/blog about two minutes after you publish.
+    folder: content/blog
+    create: true
+    slug: "{{slug}}"
+    preview_path: "blog/{{slug}}"
+    sortable_fields: [date, title]
+    summary: "{{title}} ({{date | date('D MMM YYYY')}})"
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Publish date, name: date, widget: datetime }
+      - label: Summary
+        name: description
+        widget: text
+        hint: One or two sentences, under 155 characters. Shown on the blog page, in Google results and in link previews.
+      - { label: Cover image, name: image, widget: image, required: false }
+      - label: Cover image description
+        name: imageAlt
+        widget: string
+        required: false
+        hint: Describe the image for screen readers and search engines, e.g. "Leadership team reviewing a growth plan".
+      - { label: Author, name: author, widget: string, default: Owoade Yussuff }
+      - { label: Body, name: body, widget: markdown }
